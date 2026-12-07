@@ -1,0 +1,23 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.jmonkeyengine:jme3-lwjgl3:3.9.0-stable'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+application {
+    mainClass = 'mapdesigner.Main'
+
+    if (System.getProperty('os.name').startsWith('Mac')) {
+        applicationDefaultJvmArgs = ['-XstartOnFirstThread']
+    }
+}
