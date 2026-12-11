@@ -1,0 +1,28 @@
+{
+  "rules": {
+    "robots_leaderboard": {
+      "$mode": {
+        ".indexOn": "rank",
+        ".read": "auth != null && ($mode == 'easy' || $mode == 'hard') && query.orderByChild == 'rank' && query.limitToLast != null && query.limitToLast <= 8",
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid && ($mode == 'easy' || $mode == 'hard')",
+          ".write": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider == 'password' && ($mode == 'easy' || $mode == 'hard') && newData.exists() && (!data.exists() || newData.child('rank').val() > data.child('rank').val())",
+          ".validate": "newData.hasChildren(['username', 'score', 'active_seconds', 'rank'])",
+          "username": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9_]{3,20}$/) && auth.token.email == newData.val() + '@robots.example.com'"
+          },
+          "score": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() > 0 && newData.val() <= 1506000"
+          },
+          "active_seconds": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 999999"
+          },
+          "rank": {
+            ".validate": "newData.isNumber() && newData.val() == newData.parent().child('score').val() * 1000000 + 999999 - newData.parent().child('active_seconds').val()"
+          },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}

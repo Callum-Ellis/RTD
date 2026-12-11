@@ -1,0 +1,5 @@
+# Copy this example to leaderboard.properties in the game's working folder for online play.
+# The address points to the Realtime Database that stores the scores.
+firebase.databaseUrl=https://YOUR-PROJECT-default-rtdb.firebaseio.com
+# The Firebase web API key tells Firebase which project should handle sign-in.
+firebase.apiKey=YOUR_FIREBASE_WEB_API_KEY
