@@ -1,22 +1,29 @@
+// Gradle builds the Java program and supplies a task that can run it.
 plugins {
     id 'application'
 }
 
+// Maven Central is where Gradle looks for the libraries below.
 repositories {
     mavenCentral()
 }
 
+// jMonkeyEngine opens and draws the game. Gson reads and writes the leaderboard's JSON data.
 dependencies {
     implementation 'org.jmonkeyengine:jme3-lwjgl3:3.9.0-stable'
+    implementation 'com.google.code.gson:gson:2.13.1'
 }
 
+// Compile the project's Java code for Java 21.
 tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
 
+// This is the class Gradle runs when starting the application.
 application {
     mainClass = 'mapdesigner.Main'
 
+    // macOS requires the window to start on the first thread.
     if (System.getProperty('os.name').startsWith('Mac')) {
         applicationDefaultJvmArgs = ['-XstartOnFirstThread']
     }

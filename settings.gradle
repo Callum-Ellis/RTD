@@ -1,1 +1,2 @@
+// The name Gradle and the development environment use for this project.
 rootProject.name = 'jmonkey-map-designer'

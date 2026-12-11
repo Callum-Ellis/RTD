@@ -2,6 +2,7 @@ package mapdesigner;
 
 // each tile has a map symbol, a sprite filename, and a color while the art is missing
 public enum Tile {
+    // each line lists the letter in the map file, the image name, and a backup color used when there is no picture.
     EMPTY('_', null, 0x000000),
     DIRT('d', "dirt.png", 0x93674E),
     GRASS('g', "grass.png", 0x789655),
@@ -22,6 +23,7 @@ public enum Tile {
         this.previewColor = previewColor;
     }
 
+    // give the renderer a solid color to use as a backup.
     int previewColor() {
         return previewColor;
     }
@@ -35,7 +37,29 @@ public enum Tile {
         return this == PATH || this == BRIDGE;
     }
 
+    // both elevations give towers the range and damage rules for high ground.
+    public boolean isHill() {
+        return this == LOW_HILL || this == HIGH_HILL;
+    }
+
+    // the extra height changes where the shot looks like it is rolling probably
+    float cannonballLift() {
+        if (this == HIGH_HILL) {
+            return 10f;
+        }
+        if (this == LOW_HILL) {
+            return 6f;
+        }
+        return 0f;
+    }
+
+    public boolean isLowGround() {
+        // the brown dirt patches beside the river are muddy low ground
+        return this == DIRT;
+    }
+
     static Tile fromSymbol(char symbol) {
+
         for (Tile tile : values()) {
             if (tile.symbol == symbol) {
                 return tile;
