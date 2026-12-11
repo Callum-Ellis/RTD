@@ -83,7 +83,7 @@ public final class Main extends SimpleApplication implements ActionListener {
         inputManager.setCursorVisible(true);
         viewPort.setBackgroundColor(UiTheme.INK);
         font = assetManager.loadFont("Interface/Fonts/LuckiestGuy.fnt");
-        bodyFont = assetManager.loadFont("Interface/Fonts/Default.fnt");
+        bodyFont = assetManager.loadFont("Interface/Fonts/SourceSans3.fnt");
         cloud = new CloudLeaderboard();
         if (getAudioRenderer() != null) {
             audio = new GameAudio(assetManager);
@@ -202,7 +202,8 @@ public final class Main extends SimpleApplication implements ActionListener {
         Material cannonballMaterial = loadSpriteMaterial("art/projectiles/cannonball_1.png");
         Material towerMaterial = loadSpriteMaterial("art/towers/Cannonball_tower_1.png");
         Material upgradedMaterial = loadSpriteMaterial("art/towers/Cannonball_tower_2.png");
-        towers = new TowerBoard(map, rootNode, towerMaterial, upgradedMaterial, difficulty);
+        Material tierThreeCannonballMaterial = loadSpriteMaterial("art/towers/Cannonball_tower_3.png");
+        towers = new TowerBoard(map, rootNode, towerMaterial, upgradedMaterial, tierThreeCannonballMaterial, difficulty);
         towers.setAudio(audio);
         towers.enableFire(assetManager, rootNode, loadSpriteMaterial("art/towers/FireShooter1.png"),
                 loadSpriteMaterial("art/towers/FireShooter2.png"), loadSpriteMaterial("art/towers/FireShooter3.png"));

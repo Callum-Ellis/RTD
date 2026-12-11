@@ -57,10 +57,10 @@ final class TowerBoard {
     private final Node towerSprites = new Node("Towers");
     private final Material towerMaterial;
     private final Material upgradedMaterial;
+    private final Material tierThreeCannonballMaterial;
     private int money;
     private Material fireMaterial;
     private Material upgradedFireMaterial;
-    private Material tierThreeCannonballMaterial;
     private Material tierThreeFireMaterial;
     private FireShooterSystem fire;
     private Material buoyMaterial;
@@ -101,8 +101,6 @@ final class TowerBoard {
         fire = new FireShooterSystem(map, this, assets, world);
         fireMaterial = baseFireMaterial;
         upgradedFireMaterial = tierTwoFireMaterial;
-        tierThreeCannonballMaterial = upgradedMaterial.clone();
-        tierThreeCannonballMaterial.setColor("Color", new ColorRGBA(0.40f, 0.82f, 1f, 1f));
         this.tierThreeFireMaterial = tierThreeFireMaterial;
     }
 
@@ -117,10 +115,12 @@ final class TowerBoard {
     }
 
     // create the empty tower grid. starting gold covers one cannon on the selected difficulty.
-    TowerBoard(TileMap map, Node world, Material towerMaterial, Material upgradedMaterial, Difficulty difficulty) {
+    TowerBoard(TileMap map, Node world, Material towerMaterial, Material upgradedMaterial,
+               Material tierThreeCannonballMaterial, Difficulty difficulty) {
         this.map = map;
         this.towerMaterial = towerMaterial;
         this.upgradedMaterial = upgradedMaterial;
+        this.tierThreeCannonballMaterial = tierThreeCannonballMaterial;
         this.difficulty = difficulty;
         money = buildCost(Type.CANNONBALL);
         towers = new CannonballTower[map.height()][map.width()];
